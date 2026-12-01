@@ -1,0 +1,29 @@
+%h1 Grades of #{@enrollment.student.full_name}
+%p= "#{@course.label} - #{@course.name}"
+
+%table#grades.table
+  %thead
+    %tr
+      %th Assessment item
+      %th Weight
+      %th Grade
+      %th
+  %tbody
+    - @course.assessment_items.each do |item|
+      - grade = @grades[item.id]
+      %tr
+        %td= item.title
+        %td= percent(item.weight)
+        %td= grade ? grade.score : '-'
+        %td
+          - if grade
+            = link_to 'Edit', edit_course_enrollment_grade_path(@course, @enrollment, grade), :class => 'btn btn-sm btn-outline-primary'
+            = delete_button 'Delete', course_enrollment_grade_path(@course, @enrollment, grade), "Delete the #{item.title} grade?"
+          - else
+            = link_to 'Add grade', new_course_enrollment_grade_path(@course, @enrollment, :assessment_item_id => item.id), :class => 'btn btn-sm btn-primary'
+    %tr
+      %th{:colspan => 2} Overall grade
+      %th= grade_or_dash(@enrollment.overall_grade)
+      %td
+
+= link_to 'Back to class roster', course_enrollments_path(@course)

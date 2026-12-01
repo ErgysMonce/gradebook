@@ -1,0 +1,19 @@
+-# name / surname / email / password fields, used for students and for the instructor's personal info
+-# local: model = :student or :user (the instance variable @student or @user is used)
+.row.g-3
+  .col-md-6
+    = label model, :name, 'Name', :class => 'form-label'
+    = text_field model, :name, :class => 'form-control'
+  .col-md-6
+    = label model, :surname, 'Surname', :class => 'form-label'
+    = text_field model, :surname, :class => 'form-control'
+  .col-12
+    = label model, :email, 'Email', :class => 'form-label'
+    = email_field model, :email, :class => 'form-control'
+  .col-md-6
+    = label model, :password, 'Password', :class => 'form-label'
+    = password_field model, :password, :class => 'form-control'
+    .form-text At least 8 characters, with an uppercase letter, a lowercase letter and a digit. Leave empty to keep the current password.
+  .col-md-6
+    = label model, :password_confirmation, 'Confirm password', :class => 'form-label'
+    = password_field model, :password_confirmation, :class => 'form-control'

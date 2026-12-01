@@ -1,0 +1,7 @@
+%h1 Edit Course
+
+= form_tag course_path(@course), :method => :put do
+  = render :partial => 'form'
+  .mt-3
+    = submit_tag 'Update Course', :class => 'btn btn-primary'
+    = link_to 'Cancel', course_path(@course), :class => 'btn btn-link'

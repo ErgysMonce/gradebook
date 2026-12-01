@@ -1,0 +1,7 @@
+%h1 Welcome, #{@current_user.full_name}
+
+.list-group.col-md-6
+  = link_to 'Personal info', profile_path, :class => 'list-group-item list-group-item-action'
+  = link_to "Courses (#{@courses_count})", courses_path, :class => 'list-group-item list-group-item-action'
+  = link_to "Students (#{@students_count})", students_path, :class => 'list-group-item list-group-item-action'
+  = link_to 'Back to welcome page', welcome_path, :class => 'list-group-item list-group-item-action'

@@ -1,0 +1,20 @@
+%h1 My grades in #{@course.code} #{@course.name}
+%p= @course.semester
+
+%table#my-grades.table
+  %thead
+    %tr
+      %th Assessment item
+      %th Weight
+      %th Grade
+  %tbody
+    - @course.assessment_items.each do |item|
+      %tr
+        %td= item.title
+        %td= percent(item.weight)
+        %td= @grades[item.id] ? @grades[item.id].score : 'not graded yet'
+    %tr
+      %th{:colspan => 2} Overall grade
+      %th= grade_or_dash(@enrollment.overall_grade)
+
+= link_to 'Back to my courses', student_home_path

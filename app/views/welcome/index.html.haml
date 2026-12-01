@@ -1,0 +1,26 @@
+%h1 Welcome
+%p.lead Courses offered in the last five semesters
+
+- if @courses.empty?
+  %p No courses yet.
+- else
+  %table#courses.table.table-striped
+    %thead
+      %tr
+        %th Semester
+        %th Code
+        %th Course
+        %th Instructor
+        %th Enrolled students
+        %th
+        %th
+    %tbody
+      - @courses.each do |course|
+        %tr{:data => { :semester => course.semester }}
+          %td= course.semester
+          %td= course.code
+          %td= course.name
+          %td= course.instructor.full_name
+          %td= course.enrollments.size
+          %td= link_to 'Class roster', course_enrollments_path(course)
+          %td= link_to 'Statistics', course_statistics_path(course), :class => 'statistics'

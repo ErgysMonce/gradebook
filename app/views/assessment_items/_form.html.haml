@@ -1,0 +1,10 @@
+= render :partial => 'shared/errors', :locals => { :record => @assessment_item }
+
+.row.g-3
+  .col-md-6
+    = label :assessment_item, :title, 'Title', :class => 'form-label'
+    = text_field :assessment_item, :title, :class => 'form-control', :placeholder => 'Midterm'
+  .col-md-6
+    = label :assessment_item, :weight, 'Weight', :class => 'form-label'
+    = number_field :assessment_item, :weight, :class => 'form-control', :step => 'any'
+    .form-text Between 0 and 1, e.g. 0.25 for 25%.

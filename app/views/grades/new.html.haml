@@ -1,0 +1,17 @@
+%h1 New grade for #{@enrollment.student.full_name}
+%p= @course.label
+
+= render :partial => 'shared/errors', :locals => { :record => @grade }
+
+= form_tag course_enrollment_grades_path(@course, @enrollment), :method => :post do
+  .row.g-3
+    .col-md-6
+      = label :grade, :assessment_item_id, 'Assessment item', :class => 'form-label'
+      = collection_select :grade, :assessment_item_id, @items, :id, :title, { :prompt => 'Choose an assessment item' }, :class => 'form-select'
+    .col-md-6
+      = label :grade, :score, 'Grade', :class => 'form-label'
+      = number_field :grade, :score, :class => 'form-control'
+      .form-text A whole number between 0 and 120.
+  .mt-3
+    = submit_tag 'Save Grade', :class => 'btn btn-primary'
+    = link_to 'Cancel', course_enrollment_grades_path(@course, @enrollment), :class => 'btn btn-link'

@@ -1,0 +1,12 @@
+%h1 Login
+
+.card.col-md-6
+  .card-body
+    = form_tag login_path, :method => :post do
+      .mb-3
+        = label :user, :email, 'Email', :class => 'form-label'
+        = email_field :user, 'email', :class => 'form-control'
+      .mb-3
+        = label :user, :password, 'Password', :class => 'form-label'
+        = password_field :user, 'password', :class => 'form-control'
+      = submit_tag 'Login', :class => 'btn btn-primary'

@@ -1,0 +1,26 @@
+%h2.h5 Statistics of #{@course.label}
+%p.text-muted= @course.name
+
+- if @statistics[:count] == 0
+  %p No grades yet.
+- else
+  %p.small.text-muted Computed on the overall grade of each student.
+  %table.table.table-sm
+    %tr
+      %th Count
+      %td= @statistics[:count]
+    %tr
+      %th Minimum
+      %td= grade_or_dash(@statistics[:min])
+    %tr
+      %th Maximum
+      %td= grade_or_dash(@statistics[:max])
+    %tr
+      %th Mean
+      %td= grade_or_dash(@statistics[:mean])
+    %tr
+      %th Standard deviation
+      %td= grade_or_dash(@statistics[:deviation])
+
+- if request.xhr?
+  = link_to 'Close', '', :id => 'closeLink', :class => 'btn btn-sm btn-secondary'

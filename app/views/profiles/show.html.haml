@@ -1,0 +1,15 @@
+%h1 Personal info
+
+%ul#details
+  %li
+    Name:
+    = @current_user.name
+  %li
+    Surname:
+    = @current_user.surname
+  %li
+    Email:
+    = @current_user.email
+
+= link_to 'Edit personal info', edit_profile_path, :class => 'btn btn-primary'
+= link_to 'Back to main page', instructor_home_path, :class => 'btn btn-link'

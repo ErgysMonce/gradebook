@@ -1,0 +1,31 @@
+%h1 Students registered in #{@course.label}
+
+= render :partial => 'shared/errors', :locals => { :record => @enrollment }
+
+- if @available_students.any?
+  = form_tag course_enrollments_path(@course), :method => :post, :class => 'row g-2 mb-4' do
+    .col-md-6
+      = collection_select :enrollment, :student_id, @available_students, :id, :label, { :prompt => 'Choose a student' }, :class => 'form-select'
+    .col-md-3
+      = submit_tag 'Add to course', :class => 'btn btn-primary'
+
+%table#roster.table.table-striped
+  %thead
+    %tr
+      %th Surname
+      %th Name
+      %th Email
+      %th Overall grade
+      %th
+  %tbody
+    - @enrollments.each do |enrollment|
+      %tr
+        %td= enrollment.student.surname
+        %td= enrollment.student.name
+        %td= enrollment.student.email
+        %td= grade_or_dash(enrollment.overall_grade)
+        %td
+          = link_to 'Grades', course_enrollment_grades_path(@course, enrollment), :class => 'btn btn-sm btn-outline-primary'
+          = delete_button 'Remove', course_enrollment_path(@course, enrollment), "Remove #{enrollment.student.full_name} and his/her grades from this course?"
+
+= link_to 'Back to course', course_path(@course)

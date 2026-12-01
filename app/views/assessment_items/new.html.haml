@@ -1,0 +1,7 @@
+%h1 New assessment item for #{@course.label}
+
+= form_tag course_assessment_items_path(@course), :method => :post do
+  = render :partial => 'form'
+  .mt-3
+    = submit_tag 'Add Assessment Item', :class => 'btn btn-primary'
+    = link_to 'Cancel', course_path(@course), :class => 'btn btn-link'

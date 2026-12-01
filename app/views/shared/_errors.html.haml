@@ -1,0 +1,7 @@
+-# validation errors of the object being saved (used by every form)
+- unless record.errors.empty?
+  #warning.alert.alert-danger
+    Errors prevented this from being saved:
+    %ul.mb-0
+      - record.errors.full_messages.each do |error|
+        %li= error

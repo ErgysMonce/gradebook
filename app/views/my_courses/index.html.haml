@@ -1,0 +1,21 @@
+%h1 My Courses
+
+- if @enrollments.empty?
+  %p You are not registered in any course yet.
+- else
+  %table#my-courses.table.table-striped
+    %thead
+      %tr
+        %th Semester
+        %th Code
+        %th Course
+        %th Overall grade
+        %th
+    %tbody
+      - @enrollments.each do |enrollment|
+        %tr
+          %td= enrollment.course.semester
+          %td= enrollment.course.code
+          %td= enrollment.course.name
+          %td= grade_or_dash(enrollment.overall_grade)
+          %td= link_to 'See grades', student_course_path(enrollment.course)

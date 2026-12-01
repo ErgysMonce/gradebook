@@ -1,0 +1,15 @@
+= render :partial => 'shared/errors', :locals => { :record => @course }
+
+.row.g-3
+  .col-md-3
+    = label :course, :code, 'Code', :class => 'form-label'
+    = text_field :course, :code, :class => 'form-control', :placeholder => 'CS101'
+  .col-md-6
+    = label :course, :name, 'Name', :class => 'form-label'
+    = text_field :course, :name, :class => 'form-control'
+  .col-md-3
+    = label :course, :semester, 'Semester', :class => 'form-label'
+    = select :course, :semester, Semester.choices, { :prompt => 'Choose a semester' }, :class => 'form-select'
+  .col-12
+    = label :course, :catalog_data, 'Catalog data (optional)', :class => 'form-label'
+    = text_area :course, :catalog_data, :class => 'form-control', :rows => 4

@@ -1,0 +1,32 @@
+%h1= @student.full_name
+
+%ul#details
+  %li
+    Name:
+    = @student.name
+  %li
+    Surname:
+    = @student.surname
+  %li
+    Email:
+    = @student.email
+
+%h2.h5 Courses
+- if @enrollments.empty?
+  %p Not registered in any course.
+- else
+  %table.table.table-sm
+    %thead
+      %tr
+        %th Semester
+        %th Course
+        %th Overall grade
+    %tbody
+      - @enrollments.each do |enrollment|
+        %tr
+          %td= enrollment.course.semester
+          %td= "#{enrollment.course.code} #{enrollment.course.name}"
+          %td= grade_or_dash(enrollment.overall_grade)
+
+= link_to 'Edit', edit_student_path(@student), :class => 'btn btn-primary'
+= link_to 'Back to students', students_path, :class => 'btn btn-link'

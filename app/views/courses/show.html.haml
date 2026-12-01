@@ -1,0 +1,38 @@
+%h1 #{@course.code} #{@course.name}
+
+%ul#details
+  %li
+    Semester:
+    = @course.semester
+  %li
+    Catalog data:
+    = @course.catalog_data.presence || 'none'
+
+= link_to "Students registered in this course (#{@course.enrollments.size})", course_enrollments_path(@course), :class => 'btn btn-success mb-4'
+
+%h2.h4 Assessment items
+%table#assessment-items.table
+  %thead
+    %tr
+      %th Title
+      %th Weight
+      %th
+  %tbody
+    - @course.assessment_items.each do |item|
+      %tr
+        %td= item.title
+        %td= percent(item.weight)
+        %td
+          = link_to 'Edit', edit_course_assessment_item_path(@course, item), :class => 'btn btn-sm btn-outline-primary'
+          = delete_button 'Delete', course_assessment_item_path(@course, item), "Delete #{item.title} and its grades?"
+    %tr
+      %th Total
+      %th= percent(@course.total_weight)
+      %td
+
+- unless @course.weights_complete?
+  .alert.alert-warning The weights should add up to 100%.
+
+= link_to 'Add assessment item', new_course_assessment_item_path(@course), :class => 'btn btn-primary'
+= link_to 'Edit course', edit_course_path(@course), :class => 'btn btn-outline-primary'
+= link_to 'Back to courses', courses_path, :class => 'btn btn-link'

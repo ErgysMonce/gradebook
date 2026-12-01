@@ -1,0 +1,20 @@
+# Human-friendly attribute names used in validation error messages.
+en:
+  activerecord:
+    models:
+      assessment_item: "Assessment item"
+    attributes:
+      user:
+        password_confirmation: "Password confirmation"
+      course:
+        catalog_data: "Catalog data"
+      assessment_item:
+        title: "Title"
+        weight: "Weight"
+      enrollment:
+        student: "Student"
+        student_id: "Student"
+      grade:
+        score: "Grade"
+        assessment_item: "Assessment item"
+        assessment_item_id: "Assessment item"

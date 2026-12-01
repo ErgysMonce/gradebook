@@ -1,0 +1,23 @@
+%h1 All Students
+
+= link_to 'Add new student', new_student_path, :class => 'btn btn-primary mb-3'
+
+%table#students.table.table-striped
+  %thead
+    %tr
+      %th Surname
+      %th Name
+      %th Email
+      %th
+  %tbody
+    - @students.each do |student|
+      %tr
+        %td= student.surname
+        %td= student.name
+        %td= student.email
+        %td
+          = link_to 'Show', student_path(student), :class => 'btn btn-sm btn-outline-secondary'
+          = link_to 'Edit', edit_student_path(student), :class => 'btn btn-sm btn-outline-primary'
+          = delete_button 'Delete', student_path(student), "Delete #{student.full_name} and all his/her grades?"
+
+= link_to 'Back to main page', instructor_home_path
