@@ -4,7 +4,7 @@ A grade-keeping prototype built with Ruby on Rails 8 for the course CS403 Engine
 
 An instructor keeps track of courses, assessment items, students and grades; students log in to see their grades and the computed overall grade of each course.
 
-- **Live application:** _(Render URL)_
+- **Live application:** https://gradebook-pkby.onrender.com
 - **Project report** (discussion, ER diagram, documentation): [docs/REPORT.md](docs/REPORT.md)
 
 ## Features

@@ -3,7 +3,8 @@
 CS403 Engineering Advanced Web Applications, coursework 2026/2027
 
 Student: _Ergys Monce_
-Live application: _(Render URL)_
+
+Live application: https://gradebook-pkby.onrender.com
 
 1. [Project discussion](#1-project-discussion)
 2. [Database ER diagram](#2-database-er-diagram)
